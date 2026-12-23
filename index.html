@@ -35,7 +35,8 @@ h1{font-size:clamp(2.9rem,7.4vw,5.9rem);font-weight:900}.portada p{margin-bottom
 .titulo{font-size:clamp(2.1rem,4.6vw,3.3rem);font-weight:900;padding-block:104px 40px}
 .proyecto h3{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:900;margin-bottom:14px}.proyecto p{max-width:58ch}.proyecto ul{padding-left:1.1em;margin-block:18px 26px;color:var(--suave)}.proyecto li{margin-bottom:6px}
 .con{color:var(--suave);font-size:.98rem;margin-top:24px}video,img{display:block;max-width:100%}
-.tebl video{width:100%;aspect-ratio:16/9;background:#141a21;border-radius:10px}.tebl .texto{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 56px;padding-top:32px}.tebl ul{margin-top:0}
+.tebl video{width:100%;aspect-ratio:16/9;background:#141a21;border-radius:10px}.tebl .texto{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 56px;padding-top:32px}.tebl .texto ul{margin-top:0}.tebl .intro{margin-bottom:32px}.proyecto h4{margin:0 0 12px;font-size:clamp(1.35rem,2.3vw,1.7rem);font-weight:700;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.app{margin-top:64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);gap:56px;align-items:center}.app>div{order:-1}.app video{aspect-ratio:9/20;border:6px solid var(--tinta);border-radius:26px;background:#1c242d}
 .lukas{margin-top:88px;background:#0d4fa8;color:#fff;border-radius:10px;padding:48px;display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:56px;align-items:center}
 .lukas video{width:100%;aspect-ratio:9/16;background:#0a2d63;border-radius:10px}.lukas ul,.lukas .con{color:#d6e4fa}.lukas .boton{background:#fff;border-color:#fff;color:#0d4fa8}.lukas .boton:hover{background:#d6e4fa}.lukas .claro{background:none;color:#fff}.lukas .claro:hover{background:#fff;color:#0d4fa8}.lukas :focus-visible{outline-color:#fff}
 .par{margin-top:88px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}.par .proyecto{padding-top:28px}.par h3{font-size:clamp(1.6rem,2.8vw,2.1rem)}
@@ -48,7 +49,7 @@ dl{display:grid;gap:16px}dt{font-weight:700}dd{color:var(--suave)}
 .contacto .boton{background:var(--nota);border-color:var(--nota);color:var(--tinta)}.contacto .boton:hover{background:#fff;border-color:#fff}.contacto .claro{background:none;border-color:#8fb5ae;color:#fff}.contacto .claro:hover{color:var(--tinta)}.contacto :focus-visible{outline-color:#fff}
 .contacto small{display:block;margin-top:72px;color:#b9d3cd;font-size:.95rem}
 @media(max-width:820px){.portada,.tebl .texto,.par,.sobre{grid-template-columns:minmax(0,1fr);gap:28px}.portada{padding-block:28px 36px}
-.titulo{padding-block:76px 28px}.lukas{grid-template-columns:minmax(0,1fr);padding:28px 22px 36px;gap:32px;margin-top:64px}.lukas video{max-width:270px;margin:auto}.par{margin-top:64px}
+.titulo{padding-block:76px 28px}.lukas{grid-template-columns:minmax(0,1fr);padding:28px 22px 36px;gap:32px;margin-top:64px}.lukas video{max-width:270px;margin:auto}.app{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:52px}.app video{max-width:270px;margin:auto}.par{margin-top:64px}
 .proceso{display:grid;grid-template-columns:1fr 1fr;--alto:104px}.carril{height:calc(5*var(--alto) + 4*22px + 92px);padding:14px 12px;line-height:1.3}
 .tareas{inset:72px auto auto 12px;width:calc(50% - 24px);grid-template-columns:minmax(0,1fr);gap:22px}.tarea{height:var(--alto);padding:12px;font-size:1rem}.tarea small{font-size:.88rem}
 .auto .mueve{transform:translateX(calc(100% + 24px))}}
@@ -61,19 +62,24 @@ dl{display:grid;gap:16px}dt{font-weight:700}dd{color:var(--suave)}
 <div class="acciones"><a class="boton" href="#contacto">Contactarme</a><a class="boton claro" href="#proyectos">Ver proyectos</a></div></div></div>
 <div class="proceso auto" id="proceso"><div class="carril persona">Lo hace una persona</div><div class="carril maquina">Lo hace el sistema</div><svg aria-hidden="true"><line/><line/><line/><line/></svg>
 <ol class="tareas">
-<li class="tarea" style="--i:0">Marcar quién vino<small>Un toque en el teléfono</small></li>
-<li class="tarea mueve" style="--i:1">Sumar lo que se debe<small>Días, tarifas y adelantos</small></li>
-<li class="tarea mueve" style="--i:2">Leer el comprobante<small>Monto, fecha y destinatario</small></li>
-<li class="tarea" style="--i:3">Confirmar el pago<small>La decisión sigue siendo humana</small></li>
-<li class="tarea mueve" style="--i:4">Armar el reporte<small>En Excel o PDF</small></li></ol></div>
-<div class="pie"><p>Así quedó repartido el trabajo en TEBL, mi proyecto para una pequeña empresa.</p><button class="boton claro" id="cambiar" type="button">Ver cómo era antes</button></div></div>
+<li class="tarea" style="--i:0">Marcar quién vino<small data-antes="Anotado en un cuaderno">Un toque en el teléfono</small></li>
+<li class="tarea mueve" style="--i:1">Sumar lo que se debe<small data-antes="Con calculadora, uno por uno">Días, tarifas y adelantos</small></li>
+<li class="tarea mueve" style="--i:2">Leer el comprobante<small data-antes="Mirar la foto y copiar el monto">Monto, fecha y destinatario</small></li>
+<li class="tarea" style="--i:3">Confirmar el pago<small data-antes="Tachar en el cuaderno">La decisión sigue siendo humana</small></li>
+<li class="tarea mueve" style="--i:4">Armar el reporte<small data-antes="Pasar los apuntes en limpio">En Excel o PDF</small></li></ol></div>
+<div class="pie"><p id="nota" data-antes="Así se hacía antes: todo a mano y con apuntes.">Así quedó repartido el trabajo en TEBL, mi proyecto para una pequeña empresa.</p><button class="boton claro" id="cambiar" type="button">Ver cómo era antes</button></div></div>
 
 <div class="ancho"><h2 class="titulo" id="proyectos">Proyectos</h2>
-<article class="proyecto tebl"><video id="tebl" controls playsinline preload="none" poster="tebl-portada.jpg" src="TEBL-demo.mp4" aria-label="Demostración de TEBL, 55 segundos"></video>
-<div class="texto"><div><h3>TEBL, asistencia y pagos</h3><p>Página web, app Android y automatización para una pequeña empresa que paga por día trabajado. Está en uso real. Responde quién vino, cuánto se debe y qué ya se pagó.</p></div>
-<div><ul><li>El saldo de cada trabajador se calcula solo</li><li>Lee comprobantes de transferencia y pide confirmar antes de guardar</li><li>Asistente e informes con IA, y reportes en Excel o PDF</li></ul>
-<div class="acciones"><a class="boton" data-video="tebl" href="TEBL-demo.mp4">Ver demo</a><a class="boton claro" href="https://github.com/pollo98-alt/tebl-portafolio#readme">Leer los detalles</a></div>
-<p class="con">Next.js, TypeScript, Kotlin, Supabase, n8n, Gemini y Hugging Face. Los datos del video son ficticios.</p></div></div></article>
+<article class="proyecto tebl"><div class="intro"><h3>TEBL, asistencia y pagos</h3><p>Para una pequeña empresa que paga por día trabajado. Está en uso real y tiene dos partes: una página para analizar y una app para el día a día.</p></div>
+<video id="tebl" controls playsinline preload="none" poster="tebl-portada.jpg" src="TEBL-demo.mp4" aria-label="Demostración de la página de TEBL, 55 segundos"></video>
+<div class="texto"><div><h4>La página, para el análisis profundo</h4><p>Aquí se revisa todo el detalle: saldos, pagos, gráficos y el historial de cada trabajador.</p></div>
+<div><ul><li>El saldo de cada trabajador se calcula solo</li><li>Lee comprobantes de transferencia y pide confirmar antes de guardar</li><li>Informes con IA y reportes en Excel o PDF</li></ul>
+<div class="acciones"><a class="boton" data-video="tebl" href="TEBL-demo.mp4">Ver la página</a><a class="boton claro" href="https://github.com/pollo98-alt/tebl-portafolio#readme">Leer los detalles</a></div></div></div>
+<div class="app"><video id="tebl-app" controls playsinline preload="none" poster="tebl-app-portada.jpg" src="TEBL-app.mp4" aria-label="Demostración de la app de TEBL, 35 segundos, sin sonido"></video>
+<div><h4>La app, para registrar la asistencia y resolver dudas rápidas</h4><p>Se usa en terreno, desde el teléfono: marcar quién vino toma unos segundos y lo que se debe se actualiza al guardar.</p>
+<ul><li>Vino o no vino, con un toque por persona</li><li>Recordatorios para no olvidar la asistencia</li><li>Preguntas simples, como «¿Cuánto le debo a cada uno?»</li></ul>
+<div class="acciones"><a class="boton" data-video="tebl-app" href="TEBL-app.mp4">Ver la app</a></div>
+<p class="con">Next.js, TypeScript, Kotlin, Supabase, n8n, Gemini y Hugging Face. Los datos de los videos son ficticios.</p></div></div></article>
 
 <article class="proyecto lukas"><video id="lukas" controls playsinline preload="none" poster="lukas-portada.jpg" src="Lukas-promo.mp4" aria-label="Video de Lukas, 40 segundos"></video>
 <div><h3>Lukas, control de gastos</h3><p>App Android que registra mis gastos sola: lee las notificaciones del banco, una IA las clasifica y muestra en qué se va la plata.</p>
@@ -95,7 +101,8 @@ dl{display:grid;gap:16px}dt{font-weight:700}dd{color:var(--suave)}
 const P=document.getElementById('proceso'),T=[...P.querySelectorAll('.tarea')],Ls=[...P.querySelectorAll('line')],B=document.getElementById('cambiar'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function lineas(){const o=P.getBoundingClientRect();T.slice(1).forEach((b,i)=>{const p=T[i].getBoundingClientRect(),q=b.getBoundingClientRect(),l=Ls[i];l.setAttribute('x1',p.x+p.width/2-o.x);l.setAttribute('y1',p.y+p.height/2-o.y);l.setAttribute('x2',q.x+q.width/2-o.x);l.setAttribute('y2',q.y+q.height/2-o.y)})}
 let fin=0;function seguir(){lineas();if(performance.now()<fin)requestAnimationFrame(seguir)}
-function poner(a){P.classList.toggle('auto',a);B.textContent=a?'Ver cómo era antes':'Automatizar';fin=performance.now()+1500;seguir()}
+const X=[...document.querySelectorAll('[data-antes]')].map(e=>[e,e.textContent,e.dataset.antes]);
+function poner(a){P.classList.toggle('auto',a);X.forEach(([e,ahora,antes])=>e.textContent=a?ahora:antes);B.textContent=a?'Ver cómo era antes':'Automatizar';fin=performance.now()+1500;seguir()}
 B.onclick=()=>poner(!P.classList.contains('auto'));addEventListener('resize',lineas);document.fonts.ready.then(lineas);
 if(!quieto){poner(false);setTimeout(()=>{if(!P.classList.contains('auto'))poner(true)},1500)}else lineas();
 document.querySelectorAll('[data-video]').forEach(b=>b.onclick=e=>{e.preventDefault();document.querySelectorAll('video').forEach(v=>v.pause());const v=document.getElementById(b.dataset.video);v.scrollIntoView({behavior:quieto?'auto':'smooth',block:'center'});v.play()});
