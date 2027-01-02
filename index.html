@@ -101,7 +101,7 @@ dl{display:grid;gap:16px}dt{font-weight:700}dd{color:var(--suave)}
 <footer class="contacto" id="contacto"><div class="ancho"><h2>¿Tienes un proceso que se hace a mano?</h2>
 <a class="correo" href="mailto:lucasaranedasoto995@gmail.com">lucasaranedasoto995@gmail.com</a>
 <div class="acciones"><button class="boton" id="copiar" type="button">Copiar correo</button><a class="boton claro" href="https://www.linkedin.com/in/lucas-araneda-soto-b5b327363/">LinkedIn</a><a class="boton claro" href="https://github.com/pollo98-alt">GitHub</a></div><span role="status" id="aviso"></span>
-<small>Lucas Araneda, Chile</small></div></footer>
+<small>Lucas Araneda, Chile<br>Esta página cuenta las visitas con <a href="https://www.goatcounter.com/">GoatCounter</a>, sin cookies.</small></div></footer>
 <script>
 const P=document.getElementById('proceso'),T=[...P.querySelectorAll('.tarea')],Ls=[...P.querySelectorAll('line')],B=document.getElementById('cambiar'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function lineas(){const o=P.getBoundingClientRect();T.slice(1).forEach((b,i)=>{const p=T[i].getBoundingClientRect(),q=b.getBoundingClientRect(),l=Ls[i];l.setAttribute('x1',p.x+p.width/2-o.x);l.setAttribute('y1',p.y+p.height/2-o.y);l.setAttribute('x2',q.x+q.width/2-o.x);l.setAttribute('y2',q.y+q.height/2-o.y)})}
@@ -112,4 +112,5 @@ B.onclick=()=>poner(!P.classList.contains('auto'));addEventListener('resize',lin
 if(!quieto){poner(false);setTimeout(()=>{if(!P.classList.contains('auto'))poner(true)},1500)}else lineas();
 document.querySelectorAll('[data-video]').forEach(b=>b.onclick=e=>{e.preventDefault();document.querySelectorAll('video').forEach(v=>v.pause());const v=document.getElementById(b.dataset.video);v.scrollIntoView({behavior:quieto?'auto':'smooth',block:'center'});v.play()});
 document.getElementById('copiar').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('lucasaranedasoto995@gmail.com');b.textContent='Correo copiado';document.getElementById('aviso').textContent=''}catch{document.getElementById('aviso').textContent='No se pudo copiar. Selecciona el correo de arriba.'}setTimeout(()=>b.textContent='Copiar correo',2500)};
-</script></body></html>
+</script>
+<script data-goatcounter="https://luxas123.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
